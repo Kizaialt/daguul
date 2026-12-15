@@ -1,0 +1,29 @@
+# big or private data
+models/
+samples/
+scripts/
+runs/
+cache/
+keystore/
+.venv/
+third_party/openai-whisper/
+
+# builds
+build-win/
+build-live/
+build-android/
+android/.gradle/
+android/.kotlin/
+android/build/
+android/*/build/
+android/app/.cxx/
+android/local.properties
+*.apk
+*.aab
+
+# editors / OS
+.idea/
+*.iml
+.vscode/
+Thumbs.db
+__pycache__/

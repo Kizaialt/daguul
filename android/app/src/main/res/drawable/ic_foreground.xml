@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Lines of text passing the reading line: said (dim), being said (bright, between the two markers), still to come. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <path android:pathData="M38,36.5h26" android:strokeColor="#5F5F5F" android:strokeWidth="5" android:strokeLineCap="round" />
+    <path android:pathData="M38,54h32" android:strokeColor="#FFFFFF" android:strokeWidth="6.5" android:strokeLineCap="round" />
+    <path android:pathData="M38,71.5h21" android:strokeColor="#BDBDBD" android:strokeWidth="5" android:strokeLineCap="round" />
+    <path android:pathData="M23,48 L31,54 L23,60 Z" android:fillColor="#FFC107" />
+    <path android:pathData="M85,48 L77,54 L85,60 Z" android:fillColor="#FFC107" />
+</vector>

@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- English. Mongolian, the app's default, is in values-mn. To add a language, copy this file to values-xx. -->
+<resources>
+    <string name="app_name" translatable="false">Дагуул</string>
+
+    <!-- list of scripts -->
+    <string name="scripts">Scripts</string>
+    <string name="settings">Settings</string>
+    <string name="pc">PC</string>
+    <string name="new_button">+ New</string>
+    <string name="no_scripts">No scripts yet. Tap “+ New” to write or paste one, share text here from another app, or tap “PC” to write on your computer.</string>
+    <string name="script_line">%1$d words · ~%2$s · %3$s</string>
+    <string name="continues_at">" · continues at word %1$d"</string>
+    <string name="more">More</string>
+    <string name="more_for">More for %1$s</string>
+    <string name="edit">Edit</string>
+    <string name="share">Share</string>
+    <string name="delete">Delete</string>
+    <string name="delete_question">Delete “%1$s”?</string>
+    <string name="delete_warning">It is removed from this phone. This can\'t be undone.</string>
+    <string name="keep">Keep</string>
+    <string name="back">Back</string>
+
+    <!-- writing -->
+    <string name="new_script">New script</string>
+    <string name="save">Save</string>
+    <string name="title">Title</string>
+    <string name="body_hint"># Introduction\nHello everyone…\n((a note to yourself))</string>
+    <string name="words_about">%1$d words · about %2$s</string>
+    <string name="paste">Paste</string>
+    <string name="add_scene">+ Scene</string>
+    <string name="read">Read ▸</string>
+    <string name="save_question">Save this script?</string>
+    <string name="unsaved">You have changes that aren\'t saved yet.</string>
+    <string name="discard">Discard</string>
+
+    <!-- files -->
+    <string name="file_old_word">This is an old Word file (.doc). Save it as .docx or .txt first.</string>
+    <string name="file_pdf">PDF files can\'t be read. Copy the text and paste it instead.</string>
+    <string name="file_empty">There is no text in this file.</string>
+    <string name="file_not_text">This doesn\'t look like a text file.</string>
+    <string name="file_too_large">This file is too large.</string>
+    <string name="file_failed">This file can\'t be opened.</string>
+
+    <!-- PC -->
+    <string name="pc_title">Scripts on your PC</string>
+    <string name="pc_open">Open this address in the browser on your PC:</string>
+    <string name="pc_pin">PIN  %1$s</string>
+    <string name="pc_waiting">Waiting for the PC…</string>
+    <string name="pc_connected">PC connected</string>
+    <string name="pc_received">Received “%1$s”</string>
+    <string name="pc_updated">Updated “%1$s”</string>
+    <string name="pc_restored">Scripts restored: %1$s</string>
+    <string name="pc_no_wifi">Connect the phone to the same Wi-Fi as the PC, or turn on the phone\'s hotspot and join it from the PC.</string>
+    <string name="pc_remembered">Remembered computers: %1$d</string>
+    <string name="pc_forget">Forget</string>
+    <string name="pc_note">Both devices must be on the same network. Guest Wi-Fi usually blocks this.</string>
+    <string name="pc_stay">Stay connected while the app is open</string>
+    <string name="pc_stay_detail">Off: the PC can connect only while this screen is open. Turn it on to control reading from the PC, on Wi-Fi you trust.</string>
+
+    <!-- reading -->
+    <string name="exit">Exit</string>
+    <string name="restart">Restart</string>
+    <string name="previous_scene">◂ Scene</string>
+    <string name="next_scene">Scene ▸</string>
+    <string name="start">Start</string>
+    <string name="resume">Continue</string>
+    <string name="line_up">Line ↑</string>
+    <string name="line_down">Line ↓</string>
+    <string name="time_left">~%1$s left</string>
+    <string name="nothing_to_read">This script has no text to read yet.</string>
+    <string name="mic_silent">No sound from the microphone. Is another app using it?</string>
+    <string name="mic_needed">Allow the microphone for Дагуул in the phone\'s settings, so the text can follow your voice.</string>
+    <string name="voice_failed">Voice-follow can\'t run on this phone. Volume buttons and swiping still work.</string>
+
+    <!-- settings -->
+    <string name="language">Language</string>
+    <string name="s_following">Following</string>
+    <string name="s_voice">Follow my voice</string>
+    <string name="s_steady">Steady scroll</string>
+    <string name="s_hand">By hand</string>
+    <string name="s_sensitivity">How easily the voice moves the text</string>
+    <string name="s_careful">Careful</string>
+    <string name="s_normal">Normal</string>
+    <string name="s_eager">Eager</string>
+    <string name="s_ahead">Looks ahead</string>
+    <string name="s_glide">Keep moving at my reading speed</string>
+    <string name="s_glide_detail">Makes up for the short time the phone needs to understand you.</string>
+    <string name="s_lead">Text runs ahead of my voice by</string>
+    <string name="s_steady_speed">Steady scroll speed</string>
+    <string name="s_text">Text</string>
+    <string name="s_size_landscape">Text size, landscape</string>
+    <string name="s_size_portrait">Text size, portrait</string>
+    <string name="s_line_spacing">Line spacing</string>
+    <string name="s_margin">Side margin</string>
+    <string name="s_bold">Bold text</string>
+    <string name="s_fade">Fade the words I have said</string>
+    <string name="s_camera">Phone and camera</string>
+    <string name="s_above">Phone above the lens</string>
+    <string name="s_below">Phone below the lens</string>
+    <string name="s_reading_line">Reading line height</string>
+    <string name="s_portrait">Portrait</string>
+    <string name="s_mirror_h">Mirror left–right (glass prompter)</string>
+    <string name="s_mirror_v">Mirror up–down</string>
+    <string name="s_brightness">Full brightness while reading</string>
+    <string name="s_countdown">Countdown</string>
+    <string name="s_testing">Testing</string>
+    <string name="s_show_heard">Show what the phone hears</string>
+    <string name="s_show_heard_detail">Also writes it to the phone\'s log.</string>
+    <string name="s_save_sound">Save the sound of my readings on this phone</string>
+    <string name="s_save_sound_detail">Only for improving the app. About 2 MB a minute; nothing leaves the phone.</string>
+    <string name="u_words">" words"</string>
+    <string name="u_wpm">" words/min"</string>
+    <string name="u_from_top">% from the top</string>
+    <string name="u_seconds">" s"</string>
+
+    <!-- about -->
+    <string name="about">About</string>
+    <string name="about_text">A teleprompter that follows your voice in Mongolian. Everything happens on this phone: your voice and scripts are not sent anywhere.</string>
+    <string name="about_version">Version %1$s</string>
+    <string name="about_credits">Open-source parts and licences</string>
+</resources>

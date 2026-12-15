@@ -1,0 +1,31 @@
+name: Миний утсан дээр хэр ажиллав · How it works on my phone
+description: Сайн ажилласан ч, муу ажилласан ч бичээрэй. Good or bad, both help.
+labels: [phone report]
+body:
+  - type: input
+    id: phone
+    attributes:
+      label: Утасны загвар, Android хувилбар · Phone and Android version
+      placeholder: Samsung Galaxy A54, Android 14
+    validations:
+      required: true
+  - type: dropdown
+    id: result
+    attributes:
+      label: Текст дууг тань хэр дагав · How well did the text follow you
+      options:
+        - Сайн · Well
+        - Бага зэрэг хоцорсон · A little late
+        - Их хоцорсон, эсвэл үсэрсэн · Very late, or it jumped
+        - Огт ажиллаагүй · Not at all
+    validations:
+      required: true
+  - type: input
+    id: distance
+    attributes:
+      label: Утас хэр хол байсан, чимээтэй байсан уу · How far was the phone, was it noisy
+  - type: textarea
+    id: notes
+    attributes:
+      label: Нэмж хэлэх зүйл · Anything else
+      description: Нийтэд харагдана. Хувийн скрипт, бичлэгээ бүү хавсаргаарай. This is public, so please leave out private scripts and recordings.

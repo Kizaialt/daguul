@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="__LANG__"><head><meta charset="utf-8"><title>Дагуул</title><meta name="viewport" content="width=device-width">
+<style>
+:root{color-scheme:dark;--bg:#111;--panel:#1a1a1a;--line:#2e2e2e;--text:#eee;--dim:#999;--amber:#ffc107}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 "Segoe UI",system-ui,sans-serif;height:100vh;display:grid;grid-template-columns:270px 1fr}
+aside{border-right:1px solid var(--line);padding:16px;overflow:auto;display:flex;flex-direction:column;gap:8px}
+h1{font-size:18px;margin:0 0 4px}main{display:flex;flex-direction:column;padding:16px;gap:10px;min-width:0}
+button{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:8px 12px;font:inherit;cursor:pointer}
+button:hover{border-color:#555}button.primary{background:var(--amber);color:#111;border-color:var(--amber);font-weight:600}
+.item{text-align:left;width:100%}.item small{display:block;color:var(--dim)}.item.on{border-color:var(--amber)}
+input,textarea{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:10px 12px;font:inherit;width:100%}
+input:focus,textarea:focus,button:focus-visible{outline:2px solid var(--amber);outline-offset:1px}
+#title{font-size:18px;font-weight:600}textarea{flex:1;font-size:18px;line-height:1.65;resize:none}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.grow{flex:1}#info,#help{color:var(--dim)}#msg{min-height:1.5em}
+body.drop::after{content:attr(data-drop);position:fixed;inset:12px;border:3px dashed var(--amber);border-radius:16px;background:#000c;display:grid;place-items:center;font-size:24px;color:var(--amber);pointer-events:none}
+label{display:flex;gap:8px;align-items:center;margin:12px 0}label input{width:auto}
+#help code{color:var(--amber)}dialog{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:12px;padding:24px;max-width:340px}
+dialog::backdrop{background:#000a}#pin{font-size:28px;letter-spacing:.4em;text-align:center}
+</style></head><body>
+<aside><h1 data-t="scripts"></h1><div class="row"><button id="new" class="grow" data-t="new"></button><button id="open" class="grow" data-t="open"></button></div><input type="file" id="file" multiple hidden accept=".txt,.md,.docx,.json"><div id="list" style="display:contents"></div>
+<div class="grow"></div><button id="backup" data-t="backup"></button><small style="color:var(--dim)" data-t="backupHint"></small><div data-t="reading"></div><div class="row"><button data-c="TOGGLE" data-t="toggle"></button><button data-c="PREV_SCENE" data-t="prev"></button><button data-c="NEXT_SCENE" data-t="next"></button></div></aside>
+<main><input id="title"><textarea id="body" spellcheck="false"></textarea>
+<div id="help"><code data-t="helpScene"></code> <span data-t="helpScene2"></span> &nbsp;·&nbsp; <code data-t="helpNote"></code> <span data-t="helpNote2"></span></div>
+<div class="row"><button class="primary" id="send" data-t="send"></button><span id="info"></span><span class="grow"></span><button id="save" data-t="download"></button><button id="del" data-t="delete"></button></div>
+<div id="msg" role="status"></div></main>
+<dialog id="ask"><form method="dialog"><p data-t="askPin"></p><input id="pin" inputmode="numeric" maxlength="4" autocomplete="off" aria-label="PIN"><label><input type="checkbox" id="remember" checked> <span data-t="remember"></span></label><p id="pinmsg"></p><button class="primary" style="width:100%" data-t="connect"></button></form></dialog>
+<script>
+const TEXT={
+mn:{"scripts": "Утасны скриптүүд", "new": "+ Шинэ", "open": "Файл нээх…", "backup": "Бүх скриптийг нөөцлөх", "backupHint": "Сэргээх бол нөөц файлаа нээх эсвэл энд чирж тавиарай.", "reading": "Уншиж байх үед:", "toggle": "Зогсоох / үргэлжлүүлэх", "prev": "◂ Хэсэг", "next": "Хэсэг ▸", "title": "Гарчиг", "script": "Скрипт", "sample": "# Танилцуулга\nСайн байна уу…", "helpScene": "# Хэсгийн нэр", "helpScene2": "шинэ хэсэг эхлүүлнэ", "helpNote": "((өөртөө тэмдэглэл))", "helpNote2": "дэлгэцэд харагдана, дуу дагахгүй", "send": "Утас руу илгээх", "download": ".txt татах", "delete": "Устгах", "askPin": "Утсан дээрх 4 оронтой ПИН кодыг оруулаарай. Дагуул апп дээр «Компьютер» дарахад харагдана.", "remember": "Энэ компьютерийг санах", "connect": "Холбогдох", "drop": "Текст эсвэл Word файлаа энд тавиарай", "info": "{0} үг · ойролцоогоор {1}", "unsent": " · илгээгээгүй", "words": "{0} үг · {1}", "noPhone": "Утастай холбогдож чадсангүй. Дагуул апп дээр «Компьютер» дэлгэцийг нээлттэй байлгаарай. Утас, компьютер нэг Wi-Fi-д байх ёстой.", "locked": "ПИН-г олон удаа буруу оруулсан байна. Нэг минут хүлээгээд утсан дээрх шинэ ПИН-г оруулаарай.", "wrongPin": "ПИН буруу байна.", "leave": "Энэ скриптийн өөрчлөлтийг илгээгээгүй байна. Орхих уу?", "emptyScript": "Скрипт хоосон байна.", "conflict": "Утсан дээр энэ скриптийн өөр хувилбар байна. Дээрээс нь дарж хадгалах уу?", "sent": "«{0}» утас руу илгээгдлээ.", "deleteAsk": "Энэ скриптийг утаснаас устгах уу?", "deleted": "Утаснаас устлаа.", "restored": "Нөөцөөс {0} скрипт сэргээлээ.", "nothingNew": "Нөөц доторх бүх скрипт утсан дээр аль хэдийн байна.", "check": "Текстээ шалгаад утас руугаа илгээгээрэй.", "sentMany": "{0} скрипт утас руу илгээгдлээ.", "notRead": "{0} илгээгдлээ. Уншиж чадаагүй: ", "backedUp": "{0} скриптийг Downloads хавтаст нөөцөллөө.", "OLD_WORD": "хуучин Word файл (.doc) байна. Эхлээд .docx эсвэл .txt болгож хадгалаарай", "PDF": "PDF унших боломжгүй. Текстийг нь хуулаад буулгаарай", "EMPTY": "файлд текст алга", "NOT_TEXT": "текст файл биш бололтой", "TOO_LARGE": "файл хэт том байна", "NOT_BACKUP": "Дагуулын нөөц файл биш байна", "failed": "алдаа гарлаа ({0})"},
+en:{"scripts": "Scripts on the phone", "new": "+ New", "open": "Open file…", "backup": "Back up all scripts", "backupHint": "To bring them back, open or drop the backup file here.", "reading": "While reading:", "toggle": "Pause / resume", "prev": "◂ Scene", "next": "Scene ▸", "title": "Title", "script": "Script", "sample": "# Introduction\nHello everyone…", "helpScene": "# Scene name", "helpScene2": "starts a scene", "helpNote": "((note to yourself))", "helpNote2": "is shown but never followed by voice", "send": "Send to phone", "download": "Download .txt", "delete": "Delete", "askPin": "Enter the 4-digit PIN from the phone. In the Дагуул app, tap PC.", "remember": "Remember this computer", "connect": "Connect", "drop": "Drop text or Word files here", "info": "{0} words · about {1}", "unsent": " · not sent yet", "words": "{0} words · {1}", "noPhone": "Can't reach the phone. Keep the PC screen open in the Дагуул app, on the same Wi-Fi as this PC.", "locked": "Too many wrong PINs. Wait a minute, then enter the new PIN shown on the phone.", "wrongPin": "Wrong PIN.", "leave": "This script has changes you haven't sent. Discard them?", "emptyScript": "The script is empty.", "conflict": "The phone has a newer version of this script. Overwrite it?", "sent": "Sent “{0}” to the phone.", "deleteAsk": "Delete this script from the phone?", "deleted": "Deleted from the phone.", "restored": "Restored {0} scripts from the backup.", "nothingNew": "Everything in this backup is already on the phone.", "check": "Check the text, then send it to the phone.", "sentMany": "Sent {0} scripts to the phone.", "notRead": "Sent {0}. Not read: ", "backedUp": "Backed up {0} scripts to your Downloads folder.", "OLD_WORD": "this is an old Word file (.doc). Save it as .docx or .txt first", "PDF": "PDF files can't be read. Copy the text and paste it instead", "EMPTY": "there is no text in this file", "NOT_TEXT": "this doesn't look like a text file", "TOO_LARGE": "this file is too large", "NOT_BACKUP": "this isn't a Дагуул backup file", "failed": "something went wrong ({0})"}};
+const W=TEXT[document.documentElement.lang]||TEXT.en,t=(k,...a)=>W[k].replace(/\{(\d)\}/g,(_,i)=>a[i]);
+document.querySelectorAll("[data-t]").forEach(e=>e.textContent=t(e.dataset.t));document.body.dataset.drop=t("drop");
+const $=i=>document.getElementById(i);$("title").placeholder=$("title").ariaLabel=t("title");$("body").ariaLabel=t("script");$("body").placeholder=t("sample");$("pin").ariaLabel="PIN";let pin=sessionStorage.pin||"",key=localStorage.key||"",cur=null,saved="";
+const state=()=>JSON.stringify([$("title").value,$("body").value]);
+function say(m,bad){$("msg").textContent=m;$("msg").style.color=bad?"#ff8a80":"#a5d6a7"}
+async function api(method,path,data,name){
+  let r;try{r=await fetch("/api"+path,{method,headers:{...(key?{"X-Key":key}:{}),...(pin?{"X-Pin":pin}:{}),...(name?{"X-Name":encodeURIComponent(name)}:{})},body:data instanceof Blob||typeof data=="string"?data:data?JSON.stringify(data):undefined})}
+  catch{throw Error(t("noPhone"))}
+  if(r.status==401||r.status==403){const e=await r.json();if(key){key="";localStorage.removeItem("key")}await askPin(e.error=="locked"?t("locked"):pin?t("wrongPin"):"");const again=await api(method,path,data,name);if(pin&&!key&&$("remember").checked)try{key=(await api("POST","/pair",{name:navigator.platform})).key;localStorage.key=key}catch{}return again}
+  if(!r.ok){const c=(await r.json().catch(()=>({}))).error,e=Error(W[c]?t(c):t("failed",c||r.status));e.status=r.status;throw e}
+  return r.json()}
+let asking=null;   // one question at a time, shared by every request that needs the PIN
+function askPin(m){return asking||=new Promise(ok=>{const done=()=>{asking=null;ok()};$("pinmsg").textContent=m;$("pin").value="";$("ask").onclose=()=>{pin=$("pin").value.trim();sessionStorage.pin=pin;done()};$("ask").showModal()})}
+function count(){const text=$("body").value.replace(/\(\([\s\S]*?(\)\)|$)/g," ").replace(/^#.*$/gm," ");const w=(text.match(/[\p{L}\p{N}]+/gu)||[]).length,s=Math.round(w/140*60);
+  $("info").textContent=t("info",w,Math.floor(s/60)+":"+String(s%60).padStart(2,"0"))+(state()!=saved?t("unsent"):"");
+  localStorage.draft=JSON.stringify({cur,title:$("title").value,body:$("body").value,saved})}
+function show(s){cur=s?{id:s.id,updatedAt:s.updatedAt}:null;$("title").value=s?s.title:"";$("body").value=s?s.body:"";saved=s?state():JSON.stringify(["",""]);count();mark()}
+function mark(){document.querySelectorAll(".item").forEach(b=>b.classList.toggle("on",!!cur&&b.dataset.id==cur.id))}
+const leave=()=>state()==saved||confirm(t("leave"));
+async function list(){const l=await api("GET","/scripts");$("list").replaceChildren(...l.map(s=>{const b=document.createElement("button");b.className="item";b.dataset.id=s.id;b.textContent=s.title;
+  const m=document.createElement("small");m.textContent=t("words",s.words,new Date(s.updatedAt).toLocaleString(document.documentElement.lang,{day:"numeric",month:"numeric",hour:"2-digit",minute:"2-digit"}));b.append(m);
+  b.onclick=()=>run(async()=>{if(leave())show(await api("GET","/scripts/"+s.id))});return b}));mark()}
+async function run(f){try{await f()}catch(e){say(e.message,true)}}
+async function send(){if(!$("body").value.trim())return say(t("emptyScript"),true);
+  const d={title:$("title").value,body:$("body").value};let s;
+  if(cur)try{s=await api("PUT","/scripts/"+cur.id,{...d,baseUpdatedAt:cur.updatedAt})}catch(e){
+    if(e.status==409){if(!confirm(t("conflict")))return;const n=await api("GET","/scripts/"+cur.id);s=await api("PUT","/scripts/"+cur.id,{...d,baseUpdatedAt:n.updatedAt})}
+    else if(e.status!=404)throw e}
+  s=s||await api("POST","/scripts",d);show(s);await list();say(t("sent",s.title))}
+// ---- files ----
+async function openFiles(files){files=[...files];if(!files.length)return;
+  const made=[],bad=[];
+  for(const f of files)try{
+    if(/\.json$/i.test(f.name)){const r=await api("POST","/restore",await f.text());say(r.restored?t("restored",r.restored):t("nothingNew"));await list();continue}
+    made.push(await api("POST","/import",f,f.name))
+  }catch(e){bad.push(`${f.name}: ${e.message}`)}
+  if(made.length==1&&files.length==1){if(!leave())return;show(null);$("title").value=made[0].title;$("body").value=made[0].body;count();say(t("check"))}
+  else if(made.length){for(const d of made)await api("POST","/scripts",d);await list();say(t("sentMany",made.length))}
+  if(bad.length)say((made.length>1||(made.length&&files.length>1)?t("notRead",made.length):"")+bad.join("  ·  "),true)}
+$("open").onclick=()=>$("file").click();$("file").onchange=()=>{const f=[...$("file").files];$("file").value="";run(()=>openFiles(f))};
+let over=0;addEventListener("dragenter",e=>{if([...e.dataTransfer.types].includes("Files")){over++;document.body.classList.add("drop")}});
+addEventListener("dragleave",()=>{if(--over<=0){over=0;document.body.classList.remove("drop")}});addEventListener("dragover",e=>e.preventDefault());
+addEventListener("drop",e=>{e.preventDefault();over=0;document.body.classList.remove("drop");if(e.dataTransfer.files.length)run(()=>openFiles(e.dataTransfer.files))});
+function download(name,text,type){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click();URL.revokeObjectURL(a.href)}
+$("backup").onclick=()=>run(async()=>{const b=await api("GET","/backup");download(`daguul-backup-${new Date().toLocaleDateString("sv")}.json`,JSON.stringify(b,null,1),"application/json");say(t("backedUp",b.scripts.length))});
+$("send").onclick=()=>run(send);$("new").onclick=()=>{if(leave()){show(null);say("");$("title").focus()}};
+$("title").oninput=$("body").oninput=count;
+$("del").onclick=()=>run(async()=>{if(!cur)return;if(confirm(t("deleteAsk"))){await api("DELETE","/scripts/"+cur.id);show(null);await list();say(t("deleted"))}});
+$("save").onclick=()=>download(($("title").value||"script").replace(/[\\/:*?"<>|]/g,"_")+".txt","\ufeff"+$("body").value,"text/plain;charset=utf-8");
+document.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>run(()=>api("POST","/control",{action:b.dataset.c})));
+addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&(e.key=="Enter"||e.key=="s")){e.preventDefault();run(send)}});
+const old=localStorage.draft;show(null);try{const d=JSON.parse(old||"null");if(d){cur=d.cur;$("title").value=d.title;$("body").value=d.body;saved=d.saved;count()}}catch{}
+run(list);
+</script></body></html>
